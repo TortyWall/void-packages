@@ -1,49 +1,138 @@
 # Template file for 'ffmpeg-rockchip'
 pkgname=ffmpeg-rockchip
-version=9.0.2
+version=9.1
 revision=1
 
-_commit=e6fd228e1e2be00f9a4e1f003b287a72d252a55d
+_commit=9f4b3ed30399f2fb84579c4597482940638e0442
 
 build_style=configure
-hostmakedepends="pkg-config perl"
+
+hostmakedepends="
+ pkg-config
+ perl
+"
+
 makedepends="
- rockchip-mpp-devel rkrga-devel libdrm-devel
- zlib-devel bzip2-devel freetype-devel alsa-lib-devel
- libXfixes-devel libXext-devel libXvMC-devel libxcb-devel
- lame-devel libtheora-devel libvorbis-devel x264-devel
- xvidcore-devel jack-devel SDL2-devel libsoxr-devel
- libcdio-paranoia-devel librtmp-devel libopenmpt-devel
- gnutls-devel speex-devel celt-devel harfbuzz-devel
- libass-devel opus-devel ocl-icd-devel libbs2b-devel
- libvidstab-devel vmaf-devel libbluray-devel
- libvpx-devel libaom-devel libdav1d-devel libwebp-devel
- srt-devel librist-devel vulkan-loader-devel zimg-devel
- libmysofa-devel libsvt-av1-devel libjxl-devel x265-devel
- v4l-utils-devel pulseaudio-devel"
-depends="rockchip-mpp>=1.1.0_1 rkrga"
-short_desc="FFmpeg with Rockchip MPP hardware decoding"
+ rockchip-mpp-devel
+ rkrga-devel
+ libdrm-devel
+ zlib-devel
+ bzip2-devel
+ freetype-devel
+ alsa-lib-devel
+ libXfixes-devel
+ libXext-devel
+ libXvMC-devel
+ libxcb-devel
+ lame-devel
+ libtheora-devel
+ libvorbis-devel
+ x264-devel
+ xvidcore-devel
+ jack-devel
+ SDL2-devel
+ libsoxr-devel
+ libcdio-paranoia-devel
+ librtmp-devel
+ libopenmpt-devel
+ gnutls-devel
+ speex-devel
+ celt-devel
+ harfbuzz-devel
+ libass-devel
+ opus-devel
+ ocl-icd-devel
+ libbs2b-devel
+ libvidstab-devel
+ vmaf-devel
+ libbluray-devel
+ libvpx-devel
+ libaom-devel
+ libdav1d-devel
+ libwebp-devel
+ srt-devel
+ librist-devel
+ vulkan-loader-devel
+ zimg-devel
+ libmysofa-devel
+ libsvt-av1-devel
+ libjxl-devel
+ x265-devel
+ v4l-utils-devel
+ pulseaudio-devel
+"
+
+depends="
+ rockchip-mpp>=1.1.0_1
+ rkrga
+"
+
+short_desc="FFmpeg 9.1 with Rockchip MPP and RGA hardware acceleration"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/nyanmisaka/ffmpeg-rockchip"
+
 distfiles="https://github.com/nyanmisaka/ffmpeg-rockchip/archive/${_commit}.tar.gz"
-checksum=9fcd2f4a35ef62c034477435a62ec67a6a0364a9875eb839a46bbb8f747fcc7c
+checksum=a05040569bbf2515a8a2a400c632cd6d4b4e638265d258a6b2a138fd47d0d7d9
 
 do_configure() {
     ./configure \
         --prefix=/opt/ffmpeg-rockchip \
+        --bindir=/opt/ffmpeg-rockchip/bin \
         --libdir=/opt/ffmpeg-rockchip/lib \
         --incdir=/opt/ffmpeg-rockchip/include \
         --pkgconfigdir=/opt/ffmpeg-rockchip/lib/pkgconfig \
+        --datadir=/opt/ffmpeg-rockchip/share/ffmpeg \
         --enable-shared \
         --disable-static \
         --disable-debug \
         --disable-stripping \
         --enable-gpl \
         --enable-version3 \
+        \
         --enable-libdrm \
         --enable-rkmpp \
         --enable-rkrga \
+        --enable-vulkan \
+        --enable-opencl \
+        --enable-libv4l2 \
+        \
+        --enable-libass \
+        --enable-libfreetype \
+        --enable-libharfbuzz \
+        --enable-libopus \
+        --enable-libvorbis \
+        --enable-libtheora \
+        --enable-libmp3lame \
+        --enable-libx264 \
+        --enable-libx265 \
+        --enable-libxvid \
+        --enable-libvpx \
+        --enable-libaom \
+        --enable-libdav1d \
+        --enable-libwebp \
+        --enable-libjxl \
+        --enable-libsvtav1 \
+        --enable-libsoxr \
+        --enable-libspeex \
+        --enable-libopenmpt \
+        --enable-libbluray \
+        --enable-librtmp \
+        --enable-libsrt \
+        --enable-librist \
+        --enable-libzimg \
+        --enable-libmysofa \
+        --enable-libvidstab \
+        --enable-libvmaf \
+        --enable-libbs2b \
+        --enable-libcdio \
+        --enable-libjack \
+        --enable-libpulse \
+        --enable-sdl2 \
+        --enable-gnutls \
+        --enable-libxcb \
+        \
+        --extra-ldflags="-Wl,-rpath,/opt/ffmpeg-rockchip/lib" \
         --extra-ldexeflags="-Wl,-rpath,/opt/ffmpeg-rockchip/lib"
 }
 
@@ -51,9 +140,14 @@ do_build() {
     make ${makejobs}
 }
 
+
 do_install() {
     make DESTDIR="${DESTDIR}" install
+
+    # Systemweite PATH-Voreinstellung für Login-Shells
+    vinstall "${FILESDIR}/ffmpeg-rockchip.sh" 644 etc/profile.d ffmpeg-rockchip.sh
 }
+
 
 ffmpeg-rockchip-devel_package() {
     depends="${sourcepkg}>=${version}_${revision}"
@@ -62,7 +156,7 @@ ffmpeg-rockchip-devel_package() {
     pkg_install() {
         vmove opt/ffmpeg-rockchip/include
         vmove opt/ffmpeg-rockchip/lib/pkgconfig
-        vmove opt/ffmpeg-rockchip/lib/*.so
+        vmove "opt/ffmpeg-rockchip/lib/*.so"
         vmove opt/ffmpeg-rockchip/share/ffmpeg/examples
     }
 }
