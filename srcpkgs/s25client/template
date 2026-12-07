@@ -1,9 +1,9 @@
 # Template file for 's25client'
 pkgname=s25client
-version=20261119
+version=20261130
 revision=1
 
-_commit="b0f0ea98bb90c606200416227947f336581400a7"
+_commit="ae98f3f488e688a8d0826e9306087fd374a3c23e"
 
 build_style=cmake
 
