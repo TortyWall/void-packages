@@ -1,0 +1,38 @@
+# Template file for 'libsquish'
+pkgname=libsquish
+version=1.15
+revision=1
+build_style=cmake
+hostmakedepends="cmake"
+
+configure_args="
+ -DBUILD_SHARED_LIBS=ON
+ -DBUILD_SQUISH_WITH_OPENMP=OFF
+ -DBUILD_SQUISH_WITH_SSE2=OFF
+ -DBUILD_SQUISH_WITH_ALTIVEC=OFF
+ -DBUILD_SQUISH_EXTRA=OFF
+"
+
+# Enable SSE2 on x86_64 only
+case "$XBPS_TARGET_MACHINE" in
+	x86_64*)
+		configure_args+=" -DBUILD_SQUISH_WITH_SSE2=ON"
+		;;
+esac
+
+short_desc="Open source DXT texture compression library"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="MIT"
+homepage="https://sourceforge.net/projects/libsquish/"
+distfiles="https://downloads.sourceforge.net/project/libsquish/libsquish-${version}.tgz"
+checksum="628796eeba608866183a61d080d46967c9dda6723bc0a3ec52324c85d2147269"
+
+libsquish-devel_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - development files"
+
+	pkg_install() {
+		vmove usr/include
+		vmove "usr/lib/*.so"
+	}
+}
