@@ -1,11 +1,11 @@
 # Template file for 'openswos-setup'
 pkgname=openswos-setup
 version=1.0.0
-revision=1
+revision=2
 
-_gitrev="3881f54b"
-_swosgfxrev="f55434620f82f2e469114f81d8d5e0a802d97acb"
-_slintver="1.17.1"
+_gitrev="094ff79f"
+_swosgfxrev="4853d81535880f9e3e0996eeedae6fb3b53b7ca1"
+_slintver="1.19.1"
 
 # Native architecture only
 case "$XBPS_MACHINE" in
@@ -64,23 +64,22 @@ skip_extraction="
  ${_slint_compiler}
 "
 
-# Checksums are architecture-dependent.
-# Replace the x86_64 values with the actual SHA256 sums.
+# Architecture-dependent checksums
 case "$XBPS_MACHINE" in
     x86_64)
         checksum="
-        5b6207d0e21e451f801a82c1b2379e9255262e1da4f39488e2a6fb1cbd4fa265
-        773d4d9df101abf57583bd29995d26e62c52bab446066cebc581a60ca590c59a
-        X86_64_SDK_SHA256
-        X86_64_COMPILER_SHA256
+        a42356b6f7e114f3be96a9fb25d9aeba07c42bd9eafbecde60487a31ce1e8576
+        47cd95bc49fe137afc3028acbfcc036a360df4385c3751e88b7b24810393a33d
+        fd79df65ab912a27a8877fe1a7d1142f6569d92ac3aa8a35d1e67dfb647d9222
+        f143b592e7806bae90e79bfd5ac7e2e46d35e377609ebc619cc12d627d911f95
         "
         ;;
     aarch64)
         checksum="
-        5b6207d0e21e451f801a82c1b2379e9255262e1da4f39488e2a6fb1cbd4fa265
-        773d4d9df101abf57583bd29995d26e62c52bab446066cebc581a60ca590c59a
-        7580dca6b2f24d135439dbba33860c041e2db9f17c6cde60000c7af73b420ecf
-        1ab2a6be2f6eff26f8ad016a5fda1965741704fb28b3ffe2534d77ec74d65e2b
+        a42356b6f7e114f3be96a9fb25d9aeba07c42bd9eafbecde60487a31ce1e8576
+        47cd95bc49fe137afc3028acbfcc036a360df4385c3751e88b7b24810393a33d
+        9e01005fc2174cdfbcef91dc3c860f9971bec4e7226107c2226dd511ffcf46b7
+        4b4df158c1f935f0815239741dee8e91d1cd9f37b5d2800f65ad321b7624e610
         "
         ;;
 esac
@@ -126,22 +125,16 @@ post_extract() {
 post_patch() {
     local cmake_file="${wrksrc}/tools/swosdata/CMakeLists.txt"
 
-    # Slint runtime path.
+    # Slint runtime path
     vsed -i \
         's|INSTALL_RPATH "$ORIGIN"|INSTALL_RPATH "$ORIGIN/../lib"|' \
         "${cmake_file}"
 
-    # Remove previous explicit system library additions.
-    vsed -i \
-        's|target_link_libraries(openswos-setup PRIVATE swosdata_lib Slint::Slint gbm input)|target_link_libraries(openswos-setup PRIVATE swosdata_lib Slint::Slint)|' \
-        "${cmake_file}"
-
-    # Link Slint system dependencies after Slint.
+    # Explicit Slint system dependencies
     vsed -i \
         '/target_link_libraries(openswos-setup PRIVATE swosdata_lib Slint::Slint)/a target_link_libraries(openswos-setup PRIVATE gbm input xkbcommon)' \
         "${cmake_file}"
 
-    # Verify modifications.
     grep -nE 'INSTALL_RPATH|target_link_libraries\(openswos-setup' \
         "${cmake_file}"
 }
@@ -172,6 +165,7 @@ do_install() {
 
     DESTDIR="${DESTDIR}" cmake --install build-void
 
+    # Binaries
     vmkdir usr/bin
 
     mv "${DESTDIR}/usr/openswos-setup" \
@@ -193,11 +187,11 @@ do_install() {
     vinstall "${slint_root}/licenses/THIRDPARTY.md" 644 \
         usr/share/licenses/openswos-setup/slint
 
-	    # Desktop entry.
+    # Desktop entry
     vinstall "${FILESDIR}/openswos-setup.desktop" 644 \
         usr/share/applications
 
-    # Application icons.
+    # Application icons
     for size in 16 22 24 32 48 64 128 256 512; do
         vinstall \
             "${wrksrc}/packaging/linux/hicolor/${size}x${size}/apps/openswos.png" \
