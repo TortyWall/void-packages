@@ -1,0 +1,72 @@
+# Template file for 'vcmi'
+pkgname=vcmi
+version=1.7.5
+revision=1
+build_style=cmake
+
+# FuzzyLite source revision
+_fuzzylite_commit=13b3122f5c353c0389ed4e66041d548c44ec9df6
+_fuzzylite_archive="${_fuzzylite_commit}.tar.gz"
+
+configure_args="
+ -DCMAKE_BUILD_TYPE=Release
+ -DENABLE_MMAI=OFF
+ -DENABLE_DISCORD=OFF
+ -DENABLE_INNOEXTRACT=OFF
+ -DENABLE_TEST=OFF
+"
+
+hostmakedepends="
+ cmake
+ pkg-config
+ gettext
+"
+
+makedepends="
+ boost-devel
+ libcurl-devel
+ ffmpeg-devel
+ liblz4-devel
+ libpng-devel
+ libvorbis-devel
+ LuaJIT-devel
+ minizip-devel
+ qt5-devel
+ qt5-svg-devel
+ qt5-tools-devel
+ SDL2-devel
+ SDL2_image-devel
+ SDL2_mixer-devel
+ SDL2_ttf-devel
+ zlib-devel
+ tbb-devel
+ libsquish-devel
+"
+
+depends="
+ ffmpeg
+ LuaJIT
+ qt5
+"
+
+short_desc="Open-source engine for Heroes of Might and Magic III"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="GPL-2.0-or-later"
+homepage="https://vcmi.eu/"
+
+distfiles="
+ https://github.com/vcmi/vcmi/archive/refs/tags/${version}.tar.gz
+ https://github.com/fuzzylite/fuzzylite/archive/${_fuzzylite_commit}.tar.gz
+"
+
+checksum="
+ 7db5873b070c36f21ad5bf955d54d902a5502e4f08322272bce93d260a8f8397
+ 4316e092ea787e42abeb005eaf590eade8a0cff30652e1fdb6d098430b0a896a
+"
+
+skip_extraction="${_fuzzylite_archive}"
+
+post_extract() {
+	mkdir -p AI/FuzzyLite
+	vsrcextract -C AI/FuzzyLite "${_fuzzylite_archive}"
+}
