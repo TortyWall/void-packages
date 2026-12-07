@@ -1,15 +1,15 @@
 # Template file for 'openswos'
 pkgname=openswos
-version=20261031
+version=20261119
 revision=1
 
-_gitrev="3881f54b"
-_ggporev="c56fd83e920e0516e2ffc982953ec321dcf11059"
+_gitrev="094ff79f"
+_ggporev="16e8809cf7d9425b23264f9c7891f9647989055f"
 
 wrksrc="OpenSWOS-${_gitrev}"
 
 build_style=gnu-makefile
-make_build_args="NETPLAY=1 SWOS_TEST_RULES=0"
+make_build_args="NETPLAY=1 SHADERCC=0 SWOS_TEST_RULES=0"
 
 hostmakedepends="pkg-config"
 makedepends="SDL2-devel"
@@ -29,8 +29,8 @@ distfiles="
 skip_extraction="${_ggporev}.tar.gz"
 
 checksum="
- 5b6207d0e21e451f801a82c1b2379e9255262e1da4f39488e2a6fb1cbd4fa265
- a9c5a7627fd0560d05bb70db4fc38474a2820183d8264078a7b12747f1c88e97
+ a42356b6f7e114f3be96a9fb25d9aeba07c42bd9eafbecde60487a31ce1e8576
+ 7621b0a68685b1150cd8223bf604f71a867486328b269e25ffce48e40c94f421
 "
 
 post_extract() {
@@ -64,17 +64,14 @@ do_install() {
 
     vbin "bin/${bin}"
 
-    # Einheitlicher Programmname für Desktop und Terminal
     ln -s "${bin}" "${DESTDIR}/usr/bin/openswos"
 
-    # Anwendungsicon
     vinstall SWOS.svg 644 \
         usr/share/icons/hicolor/scalable/apps openswos.svg
 
-    # Desktop-Eintrag
     vinstall "${FILESDIR}/openswos.desktop" 644 \
         usr/share/applications
 
-    # Lizenz
-    vinstall LICENSE 644 usr/share/licenses/openswos
+    vinstall LICENSE 644 \
+        usr/share/licenses/openswos
 }
