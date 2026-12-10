@@ -1,0 +1,6 @@
+--- a/desktop/src/main/kotlin/app/tubehaus/desktop/MpvDownload.kt
++++ b/desktop/src/main/kotlin/app/tubehaus/desktop/MpvDownload.kt
+@@ -22,1 +22,2 @@
+-    val possible: Boolean get() = System.getProperty("os.name").startsWith("Linux") && arch != null
++    // Void Linux uses the system-provided libmpv.
++    val possible: Boolean get() = false

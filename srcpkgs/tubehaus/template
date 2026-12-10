@@ -1,0 +1,63 @@
+# Template file for 'tubehaus'
+pkgname=tubehaus
+version=2.7.0
+revision=1
+
+archs="x86_64 aarch64"
+
+_gitrev="app-v${version}"
+
+wrksrc="tubehaus-${_gitrev}"
+
+hostmakedepends="
+    openjdk21
+"
+
+depends="
+    openjdk21-jre
+    mpv
+"
+
+short_desc="Desktop YouTube client"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/biolend83/tubehaus"
+
+distfiles="https://github.com/biolend83/tubehaus/archive/refs/tags/${_gitrev}.tar.gz"
+checksum=293c4fbee6508f89cedc6138f8f0fefed59a218c9548aff55ae379f766fb8cdf
+
+export JAVA_HOME=/usr/lib/jvm/openjdk21
+export PATH="${JAVA_HOME}/bin:${PATH}"
+
+do_build() {
+    ./gradlew \
+        --no-daemon \
+        :desktop:packageUberJarForCurrentOS
+}
+
+do_install() {
+    local jar
+
+    jar=$(find desktop/build/compose/jars \
+        -maxdepth 1 -name '*.jar' -print -quit)
+
+    if [ -z "$jar" ]; then
+        verror "TubeHaus Uber-JAR not found"
+        return 1
+    fi
+
+    # Application
+    vmkdir usr/lib/tubehaus
+    vinstall "$jar" 644 usr/lib/tubehaus tubehaus.jar
+
+    # Launcher
+    vbin "${FILESDIR}/tubehaus" tubehaus
+
+    # Desktop entry
+    vinstall "${FILESDIR}/tubehaus.desktop" \
+        644 usr/share/applications tubehaus.desktop
+
+    # Application icon
+    vinstall desktop/src/main/resources/icon.png \
+        644 usr/share/icons/hicolor/512x512/apps tubehaus.png
+}
