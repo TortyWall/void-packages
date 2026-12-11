@@ -1,6 +1,6 @@
 # Template file for 'tubehaus'
 pkgname=tubehaus
-version=2.7.0
+version=2.8.0
 revision=1
 
 archs="x86_64 aarch64"
@@ -24,7 +24,9 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/biolend83/tubehaus"
 
 distfiles="https://github.com/biolend83/tubehaus/archive/refs/tags/${_gitrev}.tar.gz"
-checksum=293c4fbee6508f89cedc6138f8f0fefed59a218c9548aff55ae379f766fb8cdf
+
+# Generate with xbps-src checksum tubehaus
+checksum="ef584adf45c5e3b18e916750336180ab121a25302467f73f0da3d726e513740c"
 
 export JAVA_HOME=/usr/lib/jvm/openjdk21
 export PATH="${JAVA_HOME}/bin:${PATH}"
