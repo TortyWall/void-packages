@@ -1,6 +1,6 @@
 # Template file for 'freetube'
 pkgname=freetube
-version=0.26.0
+version=0.26.1
 revision=1
 _electronver=44
 archs="x86_64 aarch64"
@@ -12,7 +12,7 @@ license="AGPL-3.0-only"
 homepage="https://freetubeapp.io/"
 changelog="https://github.com/FreeTubeApp/FreeTube/releases/"
 distfiles="https://github.com/FreeTubeApp/FreeTube/archive/refs/tags/v${version}-beta.tar.gz"
-checksum="6732e4092bebf351b77a7eb946b05a19f2d0c3856b3473db3118fe5538f06704"
+checksum="343c372b75bcd76abbf9b49b34621b711392e4b572ad3d522ca632f98a12a46b"
 
 pre_build() {
     pnpm install --frozen-lockfile
