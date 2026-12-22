@@ -1,9 +1,9 @@
 # Template file for 'altirrasdl'
 pkgname=altirrasdl
-version=4.50.29
+version=4.50.32
 revision=1
 
-_commit="1d2cdc8cda9710766d7b9a860fcd8227a6434ec4"
+_commit="b28ae115d51a63c39194afd808eb4d0d1938b3dd"
 
 wrksrc="AltirraSDL-${_commit}"
 
@@ -34,7 +34,7 @@ license="GPL-2.0-only"
 homepage="https://github.com/ilmenit/AltirraSDL"
 
 distfiles="https://github.com/ilmenit/AltirraSDL/archive/${_commit}.tar.gz"
-checksum="0824c6eef5cf6316af8e7498b6d6bb40f393fa727814aa9dfbeac1b1d52de681"
+checksum="3d456edceb40d57735b7892c667a99c82c71552ad63f2166ce7da06171c80176"
 
 post_install() {
     vinstall "${FILESDIR}/altirra.desktop" 644 \
