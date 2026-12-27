@@ -32,7 +32,7 @@ changelog="https://gitlab.com/gajim/gajim/-/raw/master/ChangeLog"
 distfiles="https://gitlab.com/gajim/gajim/-/archive/${version}/gajim-${version}.tar.gz"
 checksum="1914626f9aa3abe4dcb27c3df64ce327261605720b359e1eafa95df12d624d86"
 
-post_build() {
+pre_build() {
 	./make.py build --dist=unix
 }
 
