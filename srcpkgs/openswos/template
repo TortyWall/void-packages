@@ -1,9 +1,9 @@
 # Template file for 'openswos'
 pkgname=openswos
-version=20261119
+version=20261217
 revision=1
 
-_gitrev="094ff79f"
+_gitrev="07453bbe"
 _ggporev="16e8809cf7d9425b23264f9c7891f9647989055f"
 
 wrksrc="OpenSWOS-${_gitrev}"
@@ -29,7 +29,7 @@ distfiles="
 skip_extraction="${_ggporev}.tar.gz"
 
 checksum="
- a42356b6f7e114f3be96a9fb25d9aeba07c42bd9eafbecde60487a31ce1e8576
+ cf9cf3c1d6a4685ed855d1e4389cbd3c81a3786fb83ba263848c97892d9d5340
  7621b0a68685b1150cd8223bf604f71a867486328b269e25ffce48e40c94f421
 "
 
