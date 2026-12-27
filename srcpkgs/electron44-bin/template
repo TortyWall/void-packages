@@ -1,6 +1,6 @@
 # Template file for electron44-bin
 pkgname=electron44-bin
-version=44.9.3
+version=44.13.3
 revision=1
 archs="x86_64 aarch64"
 
@@ -16,13 +16,13 @@ hostmakedepends="unzip"
 case "$XBPS_TARGET_MACHINE" in
     x86_64*)
         _electron_arch="x64"
-        _checksum_electron="6e7fd2d450d442507b846ace4ae6e2bd17e1b1653e86a033b5231abfc23e6df4"
-        _checksum_chromedriver="3bc92381261d31254d3921a15015bde389ce65c8a1c475d7f2dcad524e13e1b0"
+        _checksum_electron="a0d99f3d753967b721265ecdd6d53ce57877604add9e63e345559a22e5d28bf2"
+        _checksum_chromedriver="a2de2b924453f2ab2d7c1a4073f01acf0d8a436f8c95d0b41226906d908b6efd"
         ;;
     aarch64*)
         _electron_arch="arm64"
-        _checksum_electron="8e70d53d920d84db869023280e5a1fbda82ecc58fea4443748e58309a3c80238"
-        _checksum_chromedriver="46e021041db497176ab792e4d214c92637ee44086b76e6b453a04fff28feffd5"
+        _checksum_electron="a9c55e445ee628367439ce7e958d8ad391207d4fa81f7ba631c0eedded9e147e"
+        _checksum_chromedriver="c23f2a8e9abfc479c2f00864b8916c15cabe785337f20a3e1c71cdbabc0bee38"
         ;;
     *)
         broken="Unsupported architecture: ${XBPS_TARGET_MACHINE}"
@@ -65,6 +65,6 @@ do_install() {
         chmod 4755 "${DESTDIR}/usr/lib/electron44/chrome-sandbox"
     fi
 
-    vmkdir usr/share/licenses/${pkgname}
+    vmkdir "usr/share/licenses/${pkgname}"
     vlicense "${wrksrc}/electron44/LICENSE" LICENSE
 }
