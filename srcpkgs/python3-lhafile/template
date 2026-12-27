@@ -1,6 +1,6 @@
 # Template file for 'python3-lhafile'
 pkgname=python3-lhafile
-version=0.3.1
+version=0.4.1
 revision=1
 archs="x86_64 aarch64"
 python_version=3
@@ -15,4 +15,4 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-3-Clause"
 homepage="https://github.com/FrodeSolheim/python-lhafile"
 distfiles="https://github.com/FrodeSolheim/python-lhafile/archive/refs/tags/v${version}.tar.gz"
-checksum="df3b0966e25905dbf55c190d4f60551b307489684a028fe081e33a0f60a2fd65"
+checksum="cbbd7eef2e7a49ba05e350a7bcb82f6205a9694ff35b0f649200e40e10eaedd5"
