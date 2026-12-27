@@ -1,8 +1,8 @@
 # Template file for 'openlara'
 pkgname=openlara
-version=20260726
+version=20261226
 revision=1
-_commit=3b268ca4bf986c380f44a26ffd9218bf6d376249
+_commit=ccfe2502f32e33a4b85c2e6bf5a830714065322e
 
 wrksrc="OpenLara-${_commit}"
 hostmakedepends="pkg-config clang"
@@ -13,7 +13,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="BSD-2-Clause"
 homepage="https://github.com/XProger/OpenLara"
 distfiles="https://github.com/XProger/OpenLara/archive/${_commit}.tar.gz"
-checksum=ad9b3b2616191b19c4a65b4b926a4e061d553b22ef11e6f8d9ad85680a26d4a9
+checksum=882c842e449420a85023798d163090e854c0b74b798d68dcd9188bbaa3c7470a
 
 do_build() {
     cd src/platform/sdl2
@@ -35,9 +35,9 @@ exec /usr/libexec/openlara/OpenLara "$@"
 EOF
     chmod 755 "${DESTDIR}/usr/bin/OpenLara"
 
-	vinstall "${FILESDIR}/openlara.desktop" 644 \
-	usr/share/applications
+    vinstall "${FILESDIR}/openlara.desktop" 644 \
+        usr/share/applications
 
     vinstall "${FILESDIR}/openlara.png" 644 \
-	usr/share/icons/hicolor/192x192/apps openlara.png
+        usr/share/icons/hicolor/192x192/apps openlara.png
 }
