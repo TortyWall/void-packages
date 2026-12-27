@@ -1,9 +1,9 @@
 # Template file for 'basiliskii'
 pkgname=basiliskii
-version=1.1
-revision=2
+version=1.1.20261119
+revision=1
 
-_gitrev="cd4d15058182c4835ecc1fbfb14fccd749ef2ae3"
+_gitrev="0407cbd519b6e153431ba1cca84a41407869ec31"
 wrksrc="macemu-${_gitrev}"
 build_wrksrc="BasiliskII/src/Unix"
 
@@ -18,7 +18,7 @@ license="GPL-2.0-only"
 homepage="https://github.com/kanjitalk755/macemu"
 
 distfiles="https://github.com/kanjitalk755/macemu/archive/${_gitrev}.tar.gz"
-checksum="1b10559f5dc5e9e6882705dd93661cf061833247df4fbf50a0086cf6c58db012"
+checksum="f46f2cccdbc44de10a21166c60712dd05aea02bce655c8f6872b1c9b9a192f67"
 
 nopie_files="/usr/bin/BasiliskII"
 
