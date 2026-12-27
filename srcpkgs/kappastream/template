@@ -1,6 +1,6 @@
 # Template file for 'kappastream'
 pkgname=kappastream
-version=1.3.0
+version=1.4.0
 revision=1
 wrksrc="kappastream-${version}"
 
@@ -39,8 +39,7 @@ homepage="https://github.com/kappy7777/kappastream"
 
 distfiles="https://github.com/kappy7777/kappastream/archive/refs/tags/v${version}.tar.gz"
 
-# Generate the new checksum using xgensum (see below).
-checksum="6b90e76b0ce646e6f2e45976d1e451299ff52adf7eee4511eb37a4cd1b5bd754"
+checksum=c76c30820bd8a005783a542102c0a0bf55b0c156bbb1b4fb4265188398516ded
 
 do_build() {
     export CARGO_HOME="${wrksrc}/.cargo-home"
@@ -55,8 +54,11 @@ do_build() {
     cargo fetch --locked
 
     unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS
+
     export AWS_LC_SYS_USE_SYSTEM=0
 
+    # Build without the in-app updater.
+    # XBPS handles package updates.
     cargo build --release --locked \
         --no-default-features \
         --features "mpv-embed,tauri/custom-protocol"
@@ -100,5 +102,6 @@ do_install() {
     vinstall packaging/shared/io.github.kappy7777.kappastream.metainfo.xml \
         644 usr/share/metainfo
 
+    # License
     vlicense LICENSE
 }
