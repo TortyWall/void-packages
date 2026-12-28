@@ -1,0 +1,92 @@
+# Template file for 'stoat-desktop'
+pkgname=stoat-desktop
+version=1.7.0
+revision=1
+archs="x86_64 aarch64"
+
+hostmakedepends="
+ git
+ nodejs
+ pnpm
+ python3
+ pkg-config
+"
+
+makedepends="
+ pipewire-devel
+"
+
+depends="
+ electron44-bin
+ gtk+3
+ libnotify
+ nss
+ alsa-lib
+"
+
+short_desc="Stoat desktop client"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="AGPL-3.0"
+homepage="https://stoat.chat"
+
+_commit=1e7f9990c29315f3f55acb7a420dabb6b4db1d9d
+
+distfiles="
+ https://github.com/stoatchat/for-desktop/archive/refs/tags/v${version}.tar.gz
+ https://github.com/stoatchat/assets/archive/${_commit}.tar.gz
+"
+
+checksum="
+ 6c3203c2a4190fcc18a81a22b05b05860098cebbc22237bb98beb75845611223
+ ab1c0557720d694d7b20e1e62179856ec3d663d54e68024b9a1b158aae2aa170
+"
+
+do_extract() {
+    vextract -C "$wrksrc" \
+        "$XBPS_SRCDISTDIR/${pkgname}-${version}/v${version}.tar.gz"
+
+    vextract -C "$wrksrc/assets" \
+        "$XBPS_SRCDISTDIR/${pkgname}-${version}/${_commit}.tar.gz"
+}
+
+do_configure() {
+    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+    export ELECTRON_OVERRIDE_DIST_PATH=/usr/lib/electron44
+
+    pnpm install --frozen-lockfile
+}
+
+do_build() {
+    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+    export ELECTRON_OVERRIDE_DIST_PATH=/usr/lib/electron44
+
+    pnpm package
+}
+
+do_install() {
+    local archdir
+
+    case "$XBPS_TARGET_MACHINE" in
+        aarch64) archdir="arm64" ;;
+        x86_64)  archdir="x64" ;;
+        *) msg_error "Unsupported architecture: $XBPS_TARGET_MACHINE" ;;
+    esac
+
+    local appdir="$wrksrc/out/Stoat-linux-${archdir}"
+
+    vmkdir usr/lib/stoat-desktop
+    vmkdir usr/share/applications
+    vmkdir usr/share/icons/hicolor/512x512/apps
+
+    vinstall "$appdir/resources/app.asar" \
+        644 usr/lib/stoat-desktop
+
+    vbin "$FILESDIR/stoat-desktop"
+
+    vinstall "$wrksrc/assets/desktop/icon.png" \
+        644 usr/share/icons/hicolor/512x512/apps \
+        stoat-desktop.png
+
+    vinstall "$FILESDIR/stoat-desktop.desktop" \
+        644 usr/share/applications
+}
