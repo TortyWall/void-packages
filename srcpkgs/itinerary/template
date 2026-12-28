@@ -1,0 +1,57 @@
+# Template file for 'itinerary'
+
+pkgname=itinerary
+version=26.12.0
+revision=1
+archs="aarch64* x86_64*"
+
+build_style=cmake
+configure_args="-DBUILD_TESTING=OFF"
+
+hostmakedepends="
+ extra-cmake-modules
+ cmake
+ ninja
+ gettext
+ pkg-config
+"
+
+makedepends="
+ qt6-base-devel
+ qt6-base-private-devel
+ qt6-declarative-devel
+ qt6-position-devel
+ qt6-location-devel
+ qt6-multimedia-devel
+ kf6-kcalendarcore-devel
+ kf6-kcontacts-devel
+ kf6-kcoreaddons-devel
+ kf6-kcrash-devel
+ kf6-kdbusaddons-devel
+ kf6-kfilemetadata-devel
+ kf6-ki18n-devel
+ kf6-kio-devel
+ kf6-kitemmodels-devel
+ kf6-knotifications-devel
+ kf6-kunitconversion-devel
+ kf6-kwindowsystem-devel
+ kf6-kmime-devel
+ kf6-kholidays-devel
+ kirigami-addons-devel
+ kpkpass-devel
+ kitinerary-devel
+ kpublictransport-devel
+ kosmindoormap-devel
+ kopeninghours-devel
+ qtkeychain-qt6-devel
+ qcoro-qt6-devel
+ kf6-qqc2-desktop-style-devel
+"
+
+short_desc="KDE digital travel assistant"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="LGPL-2.0-or-later"
+homepage="https://apps.kde.org/itinerary/"
+
+distfiles="https://download.kde.org/stable/release-service/${version}/src/${pkgname}-${version}.tar.xz"
+checksum=1b0d7cdd74f6193b4680ad1484d8f12ea933e3d10f5ad74f6735ab8935b502c2
