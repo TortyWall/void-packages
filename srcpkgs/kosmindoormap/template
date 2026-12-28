@@ -1,0 +1,62 @@
+# Template file for 'kosmindoormap'
+pkgname=kosmindoormap
+version=26.12.0
+revision=1
+subpackages="${pkgname}-devel"
+archs="aarch64* x86_64*"
+
+build_style=cmake
+configure_args="
+ -DBUILD_TESTING=OFF
+ -DKF_SKIP_PO_PROCESSING=ON
+ -DUSE_KPUBLICTRANSPORT=ON
+ -DBUILD_STANDALONE_APP=OFF
+ -DCMAKE_DISABLE_FIND_PACKAGE_recastnavigation=ON
+ -DCMAKE_DISABLE_FIND_PACKAGE_Protobuf=ON
+ -DCMAKE_DISABLE_FIND_PACKAGE_OsmTools=ON
+"
+
+hostmakedepends="
+ cmake
+ extra-cmake-modules
+ ninja
+ flex
+ bison
+ python3
+ gettext
+"
+
+makedepends="
+ qt6-base-devel
+ qt6-base-private-devel
+ qt6-declarative-devel
+ zlib-devel
+ kf6-kcoreaddons-devel
+ kf6-ki18n-devel
+ kf6-kservice-devel
+ kirigami-addons-devel
+ kopeninghours-devel
+ kpublictransport-devel
+"
+
+depends="
+ kopeninghours>=26.12.0_1
+ kpublictransport>=26.12.0_1
+"
+
+short_desc="OpenStreetMap indoor map renderer"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="LGPL-2.0-or-later"
+homepage="https://invent.kde.org/libraries/kosmindoormap"
+
+distfiles="https://download.kde.org/stable/release-service/${version}/src/${pkgname}-${version}.tar.xz"
+checksum=24fd619a242e1461cfabe55732a28ce74e4baa2efe5ed85ce0273459719ab1a8
+
+kosmindoormap-devel_package() {
+    depends="${sourcepkg}>=${version}_${revision}"
+    short_desc+=" - development files"
+
+    vmove usr/include
+    vmove usr/lib/cmake
+    vmove usr/lib/*.so
+}
