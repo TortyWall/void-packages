@@ -1,0 +1,46 @@
+# Template file for 'kpublictransport'
+pkgname=kpublictransport
+version=26.12.0
+revision=1
+subpackages="${pkgname}-devel"
+archs="aarch64* x86_64*"
+build_style=cmake
+configure_args="-DBUILD_TESTING=OFF"
+
+hostmakedepends="
+ cmake
+ extra-cmake-modules
+ ninja
+ gettext
+ pkg-config
+"
+
+makedepends="
+ qt6-base-devel
+ qt6-base-private-devel
+ qt6-declarative-devel
+ qt6-location-devel
+ kf6-kcoreaddons-devel
+ kf6-ki18n-devel
+ kirigami-addons-devel
+ protobuf-devel
+"
+
+short_desc="Library for public transport information"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="LGPL-2.0-or-later"
+homepage="https://invent.kde.org/libraries/kpublictransport"
+
+distfiles="https://download.kde.org/stable/release-service/${version}/src/${pkgname}-${version}.tar.xz"
+checksum=6aed7d3384d588c6ea3382d8ba3652689f137a5e57d5293217e8002fd251d75b
+
+kpublictransport-devel_package() {
+    depends="${sourcepkg}>=${version}_${revision}"
+    short_desc+=" - development files"
+
+    pkg_install() {
+        vmove usr/include
+        vmove usr/lib/cmake
+        vmove "usr/lib/*.so"
+    }
+}
